@@ -59,6 +59,13 @@ class CheckerTests(TestCase):
             "10 USD", "7.5 hours", "5 %"
         }
 
+    def test_negative_quantity_is_distinct(self):
+        for sign in ("-", "\u2212"):
+            source = f"The freezer target is {sign}18 degrees."
+            assert extract_numbers(source) == {"-18"}
+            assert check(source, "The freezer target is 18 degrees.")["summary"]["overall"] == "NOT_FULLY_GROUNDED"
+            assert check(source, source)["summary"]["overall"] == "GROUNDED"
+
     def test_stems(self):
         assert normalize("The refunds refunded REFUNDING") == ["refund"] * 3
 
