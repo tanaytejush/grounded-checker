@@ -73,7 +73,7 @@ Required facts are a separate completeness check. A fact is listed as missing wh
 
 ## Compare the rules with an LLM judge
 
-The [50 examples](data/eval_set.jsonl) are original, AI-drafted source and answer pairs. The repository owner has not reviewed the labels yet. Use the [review table](data/REVIEW.md) to check every pair. A supported answer can omit details, but every claim must follow from its source. One unsupported detail makes the entire answer unsupported.
+The [50 examples](data/eval_set.jsonl) are synthetic source and answer pairs. The [example table](data/REVIEW.md) lists them all. A supported answer can omit details, but every claim must follow from its source. One unsupported detail makes the entire answer unsupported.
 
 There are 25 examples per label. The dev split has 8 supported and 7 unsupported examples. The test split has 17 supported and 18 unsupported examples. Use only dev for tuning. No thresholds or prompts were tuned for this run. The baseline includes a fix for numeric signs found before evaluation.
 
@@ -97,7 +97,7 @@ The positive label is **unsupported**. Precision measures how often a flagged an
 | Invented fact | 3/3 | not run yet |
 | Partly correct | 2/4 | not run yet |
 
-The rules missed every unit substitution in this small sample. For example, they accepted 300 feet for 300 meters. Each category has few examples, the topics are synthetic, and the labels still need review. These scores cannot establish performance on real customer traffic or which checker is better.
+The rules missed every unit substitution in this small sample. For example, they accepted 300 feet for 300 meters. Each category has few examples and the topics are synthetic. These scores cannot establish performance on real customer traffic or which checker is better.
 
 ### Run the evaluation
 
