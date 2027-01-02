@@ -21,7 +21,7 @@ WORDS = {word: str(i) for i, word in enumerate(
 VALUE = r"(?:\d+(?:,\d{3})*(?:\.\d+)?|" + "|".join(WORDS) + r")"
 NUMBER = re.compile(
     rf"(?<!\w)(?:(?P<prefix>₹|\$|rs\.?|inr)\s*)?"
-    rf"(?P<value>{VALUE})(?P<suffix>[ \t-]*(?:days?|hours?|rupees?|rs\.?|inr|percent|dollars?)\b|[ \t]*%)?"
+    rf"(?P<sign>[-\u2212]?)(?P<value>{VALUE})(?P<suffix>[ \t-]*(?:days?|hours?|rupees?|rs\.?|inr|percent|dollars?)\b|[ \t]*%)?"
     rf"(?!\w)", re.I
 )
 
@@ -48,6 +48,8 @@ def _quantity(match: re.Match[str]) -> str:
     value = format(Decimal(WORDS.get(raw, raw)), "f")
     if "." in value:
         value = value.rstrip("0").rstrip(".")
+    if match["sign"] and value != "0":
+        value = "-" + value
     unit = (match["prefix"] or match["suffix"] or "").lower().strip(" \t-.")
     if unit in {"₹", "rs", "inr", "rupee", "rupees"}:
         unit = "INR"
